@@ -51,14 +51,13 @@ export async function POST(request: Request) {
   }
 
   try {
+    // Insert-only: never overwrite an existing row from an unauthenticated
+    // POST. Updating prefs would need mailbox proof (double opt-in). Same
+    // success response either way so callers cannot probe who is subscribed.
     await sql(
       `insert into subscribers (email, branch, interests, journey)
        values ($1, $2, $3::text[], $4)
-       on conflict (email) do update set
-         branch = excluded.branch,
-         interests = excluded.interests,
-         journey = excluded.journey,
-         created_at = now()`,
+       on conflict (email) do nothing`,
       [email, branch, interests, journey],
     );
   } catch (error) {
