@@ -1,0 +1,344 @@
+:root {
+  --cfn-purple: #900088;
+  --cfn-purple-deep: #6a0064;
+  --cfn-yellow: #fff400;
+  --cfn-cream: #fffdd0;
+  --cfn-cream-muted: rgba(255, 253, 208, 0.45);
+  --cfn-black: #000000;
+  --font-display: "Lacquer", cursive;
+  --font-body: "Freckle Face", cursive;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  color: var(--cfn-cream);
+  font-family: var(--font-body);
+  background-color: var(--cfn-purple);
+  background-image:
+    radial-gradient(circle at 50% 32%, rgba(255, 253, 208, 0.1), transparent 38%),
+    repeating-radial-gradient(
+      circle at 50% 38%,
+      #900088 0 14px,
+      #6a0064 14px 28px
+    );
+  background-attachment: fixed;
+}
+
+a {
+  color: var(--cfn-cream);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: var(--cfn-yellow);
+  color: var(--cfn-purple);
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 1rem 4rem;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.ticker-wrap {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  background: var(--cfn-yellow);
+  color: var(--cfn-purple);
+  overflow: hidden;
+  transform: rotate(-2.5deg) scale(1.04);
+  margin-top: 1.25rem;
+  margin-bottom: 1.75rem;
+  border-block: 3px solid var(--cfn-black);
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.25);
+}
+
+.ticker-wrap.alt {
+  transform: rotate(2deg) scale(1.04);
+  margin-top: 2.5rem;
+  margin-bottom: 0;
+}
+
+.ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker 28s linear infinite;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.4vw, 1.65rem);
+  letter-spacing: 0.02em;
+  padding: 0.55rem 0;
+}
+
+.ticker span {
+  padding-inline: 1.25rem;
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.panel {
+  width: min(640px, 100%);
+  margin-top: 0.5rem;
+  animation: rise 0.7s ease-out both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+.brand img {
+  width: min(100%, 520px);
+  height: auto;
+  display: block;
+  border: 2px solid var(--cfn-cream-muted);
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 5vw, 2.5rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.lede {
+  margin: 0.35rem 0 0;
+  font-size: clamp(1.05rem, 2.4vw, 1.25rem);
+  line-height: 1.35;
+  color: var(--cfn-cream);
+  max-width: 34ch;
+}
+
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.field > span,
+.fieldset-legend {
+  font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+  line-height: 1.2;
+}
+
+.field input[type="email"],
+.field textarea {
+  width: 100%;
+  background: transparent;
+  color: var(--cfn-cream);
+  border: 1px solid var(--cfn-cream-muted);
+  border-radius: 0;
+  padding: 0.9rem 1rem;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.field input[type="email"]::placeholder,
+.field textarea::placeholder {
+  color: var(--cfn-cream-muted);
+}
+
+.field input[type="email"]:focus,
+.field textarea:focus {
+  border-color: var(--cfn-cream);
+  background: rgba(0, 0, 0, 0.12);
+}
+
+.field textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.fieldset {
+  border: 1px solid var(--cfn-cream-muted);
+  padding: 0.9rem 1rem 1rem;
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.fieldset-legend {
+  padding-inline: 0.35rem;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  cursor: pointer;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+}
+
+.choice input {
+  appearance: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1.5px solid var(--cfn-cream-muted);
+  background: transparent;
+  display: grid;
+  place-content: center;
+  flex-shrink: 0;
+}
+
+.choice input[type="radio"] {
+  border-radius: 50%;
+}
+
+.choice input[type="checkbox"] {
+  border-radius: 0;
+}
+
+.choice input:checked {
+  border-color: var(--cfn-yellow);
+  background: var(--cfn-yellow);
+  box-shadow: inset 0 0 0 2px var(--cfn-purple);
+}
+
+.choice:hover {
+  color: var(--cfn-yellow);
+}
+
+.hp {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.submit {
+  width: 100%;
+  border: 3px solid var(--cfn-cream);
+  border-radius: 2px;
+  background: var(--cfn-yellow);
+  color: var(--cfn-purple);
+  font-family: var(--font-body);
+  font-size: clamp(1.15rem, 2.4vw, 1.35rem);
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.submit:hover:not(:disabled) {
+  transform: translateY(-1px) scale(1.01);
+  filter: brightness(1.05);
+}
+
+.submit:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.status {
+  min-height: 1.4rem;
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.status.error {
+  color: #ffd0d0;
+}
+
+.status.ok {
+  color: var(--cfn-yellow);
+}
+
+.success {
+  text-align: center;
+  padding: 2rem 1rem 1rem;
+  animation: rise 0.55s ease-out both;
+}
+
+.success h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3rem);
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.success p {
+  margin: 0 auto;
+  max-width: 36ch;
+  font-size: 1.2rem;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.foot {
+  margin-top: 1.75rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--cfn-cream-muted);
+}
+
+.foot a {
+  color: var(--cfn-yellow);
+  text-decoration: none;
+}
+
+.foot a:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker {
+    animation: none;
+  }
+
+  .panel,
+  .success {
+    animation: none;
+  }
+}
