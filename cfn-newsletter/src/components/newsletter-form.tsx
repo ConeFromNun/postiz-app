@@ -27,7 +27,7 @@ export function NewsletterForm() {
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
-    const honeypot = new FormData(form).get("website");
+    const honeypot = new FormData(form).get("cfn_hp_x9");
 
     setStatus({ kind: "saving" });
     try {
@@ -39,7 +39,7 @@ export function NewsletterForm() {
           branch,
           interests,
           journey,
-          website: typeof honeypot === "string" ? honeypot : "",
+          cfn_hp_x9: typeof honeypot === "string" ? honeypot : "",
         }),
       });
       const data = (await response.json().catch(() => ({}))) as {
@@ -136,8 +136,14 @@ export function NewsletterForm() {
       </label>
 
       <label className="hp" aria-hidden="true">
-        Website
-        <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+        Leave blank
+        <input
+          type="text"
+          name="cfn_hp_x9"
+          tabIndex={-1}
+          autoComplete="off"
+          defaultValue=""
+        />
       </label>
 
       <button className="submit" type="submit" disabled={status.kind === "saving"}>

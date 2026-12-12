@@ -20,7 +20,9 @@ export async function sql<T = Record<string, unknown>>(
   const building =
     process.env.npm_lifecycle_event === "build" ||
     process.env.NEXT_PHASE === "phase-production-build";
-  if (published && !building) {
+  // Refuse ephemeral DBs in production (published host or `next start`) so
+  // signups never appear to succeed against an in-memory store that vanishes.
+  if ((published || process.env.NODE_ENV === "production") && !building) {
     throw new Error(
       "DATABASE_URL is not set: declare the database in cursor-app.json and publish again",
     );
@@ -33,7 +35,8 @@ export async function sql<T = Record<string, unknown>>(
 }
 
 async function startLocal(): Promise<PGlite> {
-  const db = new PGlite(process.env.NODE_ENV === "production" ? undefined : ".pglite");
+  // Dev-only durable folder. Production never reaches here without DATABASE_URL.
+  const db = new PGlite(".pglite");
   try {
     await db.exec(
       "create table if not exists schema_migrations (name text primary key)",

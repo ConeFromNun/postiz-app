@@ -13,7 +13,8 @@ type Body = {
   branch?: unknown;
   interests?: unknown;
   journey?: unknown;
-  website?: unknown;
+  /** Honeypot — obscure name so browsers/password managers do not autofill it. */
+  cfn_hp_x9?: unknown;
 };
 
 export async function POST(request: Request) {
@@ -25,7 +26,7 @@ export async function POST(request: Request) {
   }
 
   // Honeypot — bots fill hidden fields; humans leave this empty.
-  if (typeof body.website === "string" && body.website.trim() !== "") {
+  if (typeof body.cfn_hp_x9 === "string" && body.cfn_hp_x9.trim() !== "") {
     return Response.json({ ok: true });
   }
 
